@@ -105,124 +105,254 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+-- Create a table named Student with RollNo, Name and Age columns.
 
-```sql
--- Paste your SQL code below for Question 1
+```
+sql
+
+CREATE TABLE Student (
+    RollNo INTEGER,
+    Name TEXT,
+    Age INTEGER
+);
+
+-- Verify the result
+PRAGMA table_info(Student);
 ```
 
 **Output:**
+```
 
-![Output1](output.png)
-
+cid | name   | type    | notnull | dflt_value | pk
+----+--------+---------+---------+------------+---
+0   | RollNo | INTEGER | 0       | NULL       | 0 
+1   | Name   | TEXT    | 0       | NULL       | 0 
+2   | Age    | INTEGER | 0       | NULL       | 0 
+```
 **Question 2**
 ---
--- Paste Question 2 here
+--Add an Address column to the Student table.
 
-```sql
--- Paste your SQL code below for Question 2
+```
+sql
+
+ALTER TABLE Student ADD COLUMN Address TEXT;
+
+PRAGMA table_info(Student);
 ```
 
 **Output:**
-
-![Output2](output.png)
+```
+cid | name    | type    | notnull | dflt_value | pk
+----+---------+---------+---------+------------+---
+0   | RollNo  | INTEGER | 0       | NULL       | 0 
+1   | Name    | TEXT    | 0       | NULL       | 0 
+2   | Age     | INTEGER | 0       | NULL       | 0 
+3   | Address | TEXT    | 0       | NULL       | 0 
+```
 
 **Question 3**
 ---
--- Paste Question 3 here
+--Rename Address to City, then remove the Age column.
 
-```sql
--- Paste your SQL code below for Question 3
+```
+sql
+
+ALTER TABLE Student RENAME COLUMN Address TO City;
+ALTER TABLE Student DROP COLUMN Age;
+
+PRAGMA table_info(Student);
 ```
 
 **Output:**
+```
+cid | name   | type    | notnull | dflt_value | pk
+----+--------+---------+---------+------------+---
+0   | RollNo | INTEGER | 0       | NULL       | 0 
+1   | Name   | TEXT    | 0       | NULL       | 0 
+2   | City   | TEXT    | 0       | NULL       | 0 
 
-![Output3](output.png)
-
+```
 **Question 4**
 ---
--- Paste Question 4 here
+-- Change the declared data type of RollNo from INTEGER to TEXT using a table rebuild.
 
-```sql
--- Paste your SQL code below for Question 4
+```
+sql
+
+BEGIN;
+CREATE TABLE Student_new (
+    RollNo TEXT,
+    Name TEXT,
+    City TEXT
+);
+INSERT INTO Student_new (RollNo, Name, City)
+SELECT CAST(RollNo AS TEXT), Name, City FROM Student;
+DROP TABLE Student;
+ALTER TABLE Student_new RENAME TO Student;
+COMMIT;
+
+-- Verify the result
+PRAGMA table_info(Student);
 ```
 
 **Output:**
-
-![Output4](output.png)
+```
+cid | name   | type | notnull | dflt_value | pk
+----+--------+------+---------+------------+---
+0   | RollNo | TEXT | 0       | NULL       | 0 
+1   | Name   | TEXT | 0       | NULL       | 0 
+2   | City   | TEXT | 0       | NULL       | 0 
+```
 
 **Question 5**
 ---
--- Paste Question 5 here
+-- Rename the Student table to StudentDetails.
 
-```sql
--- Paste your SQL code below for Question 5
+```
+sql
+
+ALTER TABLE Student RENAME TO StudentDetails;
+
+SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'StudentDetails';
+
 ```
 
 **Output:**
-
-![Output5](output.png)
-
+```
+name          
+--------------
+StudentDetails
+```
 **Question 6**
 ---
--- Paste Question 6 here
+-- Drop the StudentDetails table and verify that it no longer exists.
 
-```sql
--- Paste your SQL code below for Question 6
+```
+sql
+
+DROP TABLE StudentDetails;
+
+SELECT COUNT(*) AS remaining_tables FROM sqlite_master WHERE type = 'table' AND name = 'StudentDetails';
+
 ```
 
 **Output:**
-
-![Output6](output.png)
-
+```
+remaining_tables
+----------------
+0               
+```
 **Question 7**
 ---
--- Paste Question 7 here
+--Create an Employee table with a PRIMARY KEY and a NOT NULL constraint.
 
-```sql
--- Paste your SQL code below for Question 7
+```
+sql
+
+CREATE TABLE Employee (
+    EmpID INTEGER PRIMARY KEY,
+    EmpName TEXT NOT NULL
+);
+INSERT INTO Employee VALUES (101, 'Arun');
+INSERT INTO Employee VALUES (102, 'Priya');
+
+
+SELECT * FROM Employee ORDER BY EmpID;
+
 ```
 
 **Output:**
+```
+EmpID | EmpName
+------+--------
+101   | Arun   
+102   | Priya  
 
-![Output7](output.png)
-
+```
 **Question 8**
 ---
--- Paste Question 8 here
+--Create a Product table with UNIQUE and CHECK constraints.
 
-```sql
--- Paste your SQL code below for Question 8
+```
+sql
+
+CREATE TABLE Product (
+    ProductID INTEGER PRIMARY KEY,
+    ProductName TEXT NOT NULL UNIQUE,
+    Price REAL NOT NULL CHECK (Price > 0)
+);
+INSERT INTO Product VALUES (1, 'Keyboard', 800);
+INSERT INTO Product VALUES (2, 'Mouse', 500);
+
+SELECT * FROM Product ORDER BY ProductID;
+
 ```
 
 **Output:**
+```
+ProductID | ProductName | Price
+----------+-------------+------
+1         | Keyboard    | 800.0
+2         | Mouse       | 500.0
 
-![Output8](output.png)
+```
 
 **Question 9**
 ---
--- Paste Question 9 here
+--Create Department and Staff tables with a FOREIGN KEY relationship.
+```
+sql
 
-```sql
--- Paste your SQL code below for Question 9
+CREATE TABLE Department (
+    DeptID INTEGER PRIMARY KEY,
+    DeptName TEXT NOT NULL
+);
+CREATE TABLE Staff (
+    StaffID INTEGER PRIMARY KEY,
+    StaffName TEXT NOT NULL,
+    DeptID INTEGER NOT NULL,
+    FOREIGN KEY (DeptID) REFERENCES Department(DeptID)
+);
+INSERT INTO Department VALUES (10, 'CSE');
+INSERT INTO Staff VALUES (1, 'Kavin', 10);
+
+-- Verify the result
+SELECT * FROM Staff ORDER BY StaffID;
+
 ```
 
 **Output:**
-
-![Output9](output.png)
-
+```
+StaffID | StaffName | DeptID
+--------+-----------+-------
+1       | Kavin     | 10    
+```
 **Question 10**
 ---
--- Paste Question 10 here
+Create a Course table with a DEFAULT value for Status.
+-- 
+```
+sql
 
-```sql
--- Paste your SQL code below for Question 10
+CREATE TABLE Course (
+    CourseID INTEGER PRIMARY KEY,
+    CourseName TEXT NOT NULL,
+    Status TEXT DEFAULT 'Active'
+);
+INSERT INTO Course (CourseID, CourseName) VALUES (1, 'DBMS');
+
+-- Verify the result
+SELECT * FROM Course ORDER BY CourseID;
+
 ```
 
 **Output:**
-
-![Output10](output.png)
-
+```
+CourseID | CourseName | Status
+---------+------------+-------
+1        | DBMS       | Active
+```
 
 ## RESULT
 Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
