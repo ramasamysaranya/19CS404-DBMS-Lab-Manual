@@ -104,255 +104,80 @@ CREATE TABLE Table_Name (
 ```
 
 **Question 1**
---
--- Create a table named Student with RollNo, Name and Age columns.
-
-```
-sql
-
-CREATE TABLE Student (
-    RollNo INTEGER,
-    Name TEXT,
-    Age INTEGER
-);
-
--- Verify the result
-PRAGMA table_info(Student);
-```
+<img width="1130" height="590" alt="image" src="https://github.com/user-attachments/assets/88f2d291-306e-4d41-b915-eb9d4534a0d0" />
 
 **Output:**
-```
+<img width="1238" height="468" alt="image" src="https://github.com/user-attachments/assets/6f7ae658-3682-4d19-b6a6-49f024a40fc5" />
 
-cid | name   | type    | notnull | dflt_value | pk
-----+--------+---------+---------+------------+---
-0   | RollNo | INTEGER | 0       | NULL       | 0 
-1   | Name   | TEXT    | 0       | NULL       | 0 
-2   | Age    | INTEGER | 0       | NULL       | 0 
-```
 **Question 2**
----
---Add an Address column to the Student table.
-
-```
-sql
-
-ALTER TABLE Student ADD COLUMN Address TEXT;
-
-PRAGMA table_info(Student);
-```
+<img width="1237" height="577" alt="image" src="https://github.com/user-attachments/assets/a9665481-8978-4199-9d9e-08e816e91f06" />
 
 **Output:**
-```
-cid | name    | type    | notnull | dflt_value | pk
-----+---------+---------+---------+------------+---
-0   | RollNo  | INTEGER | 0       | NULL       | 0 
-1   | Name    | TEXT    | 0       | NULL       | 0 
-2   | Age     | INTEGER | 0       | NULL       | 0 
-3   | Address | TEXT    | 0       | NULL       | 0 
-```
+<img width="1237" height="480" alt="image" src="https://github.com/user-attachments/assets/359a77a2-b850-4fa4-a157-f787b0c2ff5b" />
 
 **Question 3**
----
---Rename Address to City, then remove the Age column.
-
-```
-sql
-
-ALTER TABLE Student RENAME COLUMN Address TO City;
-ALTER TABLE Student DROP COLUMN Age;
-
-PRAGMA table_info(Student);
-```
+<img width="1238" height="692" alt="image" src="https://github.com/user-attachments/assets/a4c658e5-8952-4666-b86e-11f4f66f9e0e" />
 
 **Output:**
-```
-cid | name   | type    | notnull | dflt_value | pk
-----+--------+---------+---------+------------+---
-0   | RollNo | INTEGER | 0       | NULL       | 0 
-1   | Name   | TEXT    | 0       | NULL       | 0 
-2   | City   | TEXT    | 0       | NULL       | 0 
+<img width="1212" height="353" alt="image" src="https://github.com/user-attachments/assets/36e6b04a-ba7c-46b4-a2a1-6f0fd2eb1341" />
 
-```
+
 **Question 4**
----
--- Change the declared data type of RollNo from INTEGER to TEXT using a table rebuild.
+<img width="990" height="513" alt="image" src="https://github.com/user-attachments/assets/793c996f-cf02-4ea4-8c87-b75bde8e37aa" />
 
-```
-sql
-
-BEGIN;
-CREATE TABLE Student_new (
-    RollNo TEXT,
-    Name TEXT,
-    City TEXT
-);
-INSERT INTO Student_new (RollNo, Name, City)
-SELECT CAST(RollNo AS TEXT), Name, City FROM Student;
-DROP TABLE Student;
-ALTER TABLE Student_new RENAME TO Student;
-COMMIT;
-
--- Verify the result
-PRAGMA table_info(Student);
-```
 
 **Output:**
-```
-cid | name   | type | notnull | dflt_value | pk
-----+--------+------+---------+------------+---
-0   | RollNo | TEXT | 0       | NULL       | 0 
-1   | Name   | TEXT | 0       | NULL       | 0 
-2   | City   | TEXT | 0       | NULL       | 0 
-```
+<img width="1227" height="372" alt="image" src="https://github.com/user-attachments/assets/2d57b240-09c1-4b4d-82b9-b5db4989193c" />
+
 
 **Question 5**
----
--- Rename the Student table to StudentDetails.
+<img width="1012" height="573" alt="image" src="https://github.com/user-attachments/assets/0bf4e2b3-f3a2-4c51-9e96-01260ff28885" />
 
-```
-sql
-
-ALTER TABLE Student RENAME TO StudentDetails;
-
-SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'StudentDetails';
-
-```
 
 **Output:**
-```
-name          
---------------
-StudentDetails
-```
+<img width="1223" height="460" alt="image" src="https://github.com/user-attachments/assets/d08a8864-75ad-4e4b-ac2c-5cd704800bfb" />
+
+
 **Question 6**
----
--- Drop the StudentDetails table and verify that it no longer exists.
+<img width="1232" height="561" alt="image" src="https://github.com/user-attachments/assets/e3b77f87-bb8a-4af7-8fdc-ea41c521cd54" />
 
-```
-sql
-
-DROP TABLE StudentDetails;
-
-SELECT COUNT(*) AS remaining_tables FROM sqlite_master WHERE type = 'table' AND name = 'StudentDetails';
-
-```
 
 **Output:**
-```
-remaining_tables
-----------------
-0               
-```
+<img width="1240" height="387" alt="image" src="https://github.com/user-attachments/assets/a97f878a-9bc4-4176-9df9-667ca1bd9456" />
+
+
 **Question 7**
----
---Create an Employee table with a PRIMARY KEY and a NOT NULL constraint.
+<img width="1032" height="533" alt="image" src="https://github.com/user-attachments/assets/e24034dc-d677-4ef0-81e9-c0b7e6f586f5" />
 
-```
-sql
-
-CREATE TABLE Employee (
-    EmpID INTEGER PRIMARY KEY,
-    EmpName TEXT NOT NULL
-);
-INSERT INTO Employee VALUES (101, 'Arun');
-INSERT INTO Employee VALUES (102, 'Priya');
-
-
-SELECT * FROM Employee ORDER BY EmpID;
-
-```
 
 **Output:**
-```
-EmpID | EmpName
-------+--------
-101   | Arun   
-102   | Priya  
+<img width="1222" height="357" alt="image" src="https://github.com/user-attachments/assets/43970b80-57d2-43fb-9220-c3596521b661" />
 
-```
+
+
 **Question 8**
----
---Create a Product table with UNIQUE and CHECK constraints.
+<img width="1108" height="403" alt="image" src="https://github.com/user-attachments/assets/86042bf1-bec2-4e27-895a-89c051531d1d" />
 
-```
-sql
-
-CREATE TABLE Product (
-    ProductID INTEGER PRIMARY KEY,
-    ProductName TEXT NOT NULL UNIQUE,
-    Price REAL NOT NULL CHECK (Price > 0)
-);
-INSERT INTO Product VALUES (1, 'Keyboard', 800);
-INSERT INTO Product VALUES (2, 'Mouse', 500);
-
-SELECT * FROM Product ORDER BY ProductID;
-
-```
 
 **Output:**
-```
-ProductID | ProductName | Price
-----------+-------------+------
-1         | Keyboard    | 800.0
-2         | Mouse       | 500.0
+<img width="1225" height="327" alt="image" src="https://github.com/user-attachments/assets/f25a3ec9-0f26-4ac5-9413-e8a4f810f056" />
 
-```
 
 **Question 9**
----
---Create Department and Staff tables with a FOREIGN KEY relationship.
-```
-sql
+<img width="1210" height="607" alt="image" src="https://github.com/user-attachments/assets/a6a3b486-d172-4691-b369-45641fb199d8" />
 
-CREATE TABLE Department (
-    DeptID INTEGER PRIMARY KEY,
-    DeptName TEXT NOT NULL
-);
-CREATE TABLE Staff (
-    StaffID INTEGER PRIMARY KEY,
-    StaffName TEXT NOT NULL,
-    DeptID INTEGER NOT NULL,
-    FOREIGN KEY (DeptID) REFERENCES Department(DeptID)
-);
-INSERT INTO Department VALUES (10, 'CSE');
-INSERT INTO Staff VALUES (1, 'Kavin', 10);
-
--- Verify the result
-SELECT * FROM Staff ORDER BY StaffID;
-
-```
 
 **Output:**
-```
-StaffID | StaffName | DeptID
---------+-----------+-------
-1       | Kavin     | 10    
-```
+<img width="1232" height="372" alt="image" src="https://github.com/user-attachments/assets/2148d6e8-ef26-49e3-8715-df08e84e7122" />
+
+
 **Question 10**
----
-Create a Course table with a DEFAULT value for Status.
--- 
-```
-sql
+<img width="1022" height="582" alt="image" src="https://github.com/user-attachments/assets/e642ab5b-9ebd-4b4b-89c0-766382b8607f" />
 
-CREATE TABLE Course (
-    CourseID INTEGER PRIMARY KEY,
-    CourseName TEXT NOT NULL,
-    Status TEXT DEFAULT 'Active'
-);
-INSERT INTO Course (CourseID, CourseName) VALUES (1, 'DBMS');
-
--- Verify the result
-SELECT * FROM Course ORDER BY CourseID;
-
-```
 
 **Output:**
-```
-CourseID | CourseName | Status
----------+------------+-------
-1        | DBMS       | Active
-```
+<img width="1233" height="380" alt="image" src="https://github.com/user-attachments/assets/2048861e-c114-48f0-8163-ed6bb7ebbfbf" />
+
 
 ## RESULT
 Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
